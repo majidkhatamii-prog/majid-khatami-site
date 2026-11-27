@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استودیوی ویدئوی حقوقی مجید خاتمی</title>
+<style>
+:root{--green:#123c35;--gold:#c5a45b;--paper:#f6f3eb;--ink:#202725}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:var(--green);color:white;padding:24px max(5vw,18px);border-bottom:4px solid var(--gold)}
+h1{font-size:clamp(22px,4vw,32px);margin:0 0 8px}header p{margin:0;color:#e7e1d2}
+main{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns: minmax(280px, .9fr) minmax(300px,1.1fr);gap:20px}
+.panel{background:white;border:1px solid #e1ddd2;border-radius:14px;padding:18px;box-shadow:0 5px 20px #17241d0b}
+h2{font-size:18px;margin:0 0 14px;color:var(--green)}label{display:block;font-weight:bold;font-size:13px;margin:13px 0 7px}
+textarea,input{width:100%;border:1px solid #d5d2c9;border-radius:9px;padding:11px;font:14px Tahoma;direction:rtl;background:#fff}
+textarea{min-height:190px;line-height:1.9;resize:vertical}
+input[type=file]{font-size:12px}
+.hint{font-size:12px;color:#656b66;line-height:1.8}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--green);color:#fff;font: bold 14px Tahoma;cursor:pointer;margin:8px 5px 0 0}
+button.alt{background:#e9e4d7;color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}
+.preview{background:#171b19;border-radius:12px;display:flex;justify-content:center;padding:12px}
+canvas{width:min(100%,360px);height:auto;aspect-ratio:9/16;background:#101d1a;border-radius:5px}
+.status{font-size:13px;line-height:1.8;margin-top:12px;color:#4b554f;min-height:24px}
+footer{text-align:center;color:#68716a;font-size:11px;padding:10px 15px 25px}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>استودیوی ویدئوی حقوقی مجید خاتمی</h1><p>ساخت ویدئوی عمودی حقوقی با متن متحرک، تصویر و موسیقی؛ بدون چهره و گوینده</p></header>
+<main>
+<section class="panel">
+<h2>۱. سناریوی ویدئو</h2>
+<p class="hint">هر صحنه را در یک خط جدا بنویسید. برای نمونه، هر جمله زیر یک صحنه مستقل می‌شود.</p>
+<label for="script">متن سناریو</label>
+<textarea id="script">قبل از خرید ملک، فقط به قول فروشنده اکتفا نکنید.
+وضعیت ثبتی و مالکیت ملک را بررسی کنید.
+مبایعه‌نامه باید دقیق و بدون ابهام تنظیم شود.
+برای پیشگیری از اختلاف، پیش از امضا مشاوره حقوقی بگیرید.
+مجید خاتمی | خدمات حقوقی و مشاوره در شهرضا</textarea>
+<label for="images">تصاویر دلخواه (اختیاری)</label><input id="images" type="file" accept="image/*" multiple>
+<label for="music">موسیقی پس‌زمینه (اختیاری)</label><input id="music" type="file" accept="audio/*">
+<p class="hint">از تصاویر و موسیقی‌ای استفاده کنید که حق استفاده از آن‌ها را دارید. نسخه فعلی خروجی WebM می‌سازد؛ تبدیل به MP4 ممکن است به ابزار جداگانه نیاز داشته باشد.</p>
+<label for="duration">مدت نمایش هر صحنه (ثانیه)</label><input id="duration" type="number" min="2" max="12" value="4">
+<button id="previewBtn">پیش‌نمایش</button><button id="renderBtn">ساخت ویدئو</button>
+<div class="status" id="status" role="status">آماده دریافت سناریو.</div>
+</section>
+<section class="panel">
+<h2>۲. پیش‌نمایش و خروجی</h2>
+<div class="preview"><canvas id="screen" width="720" height="1280"></canvas></div>
+<div style="margin-top:12px"><button class="alt" id="stopBtn" disabled>توقف پیش‌نمایش</button><a id="download" hidden download="majid-legal-video.webm" style="display:inline-block;margin:12px;color:#123c35;font-weight:bold">دریافت ویدئوی ساخته‌شده</a></div>
+<p class="hint">پیشنهاد: متن هر صحنه کوتاه باشد تا روی صفحه موبایل خوانا بماند. قبل از انتشار، متن حقوقی و خروجی نهایی را بازبینی کنید.</p>
+</section>
+</main>
+<footer>نسخه آزمایشی محلی — فایل‌ها در مرورگر شما پردازش می‌شوند و به سرور ارسال نمی‌شوند.</footer>
+<script>
+const canvas=document.getElementById('screen'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);let timer=null,recording=false,frames=[],loadedImages=[],audioUrl=null;
+function scenes(){return $('script').value.split(/\n+/).map(x=>x.trim()).filter(Boolean)}
+function wrap(text,max){let words=text.split(/\s+/),lines=[],line='';for(const w of words){let test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);return lines}
+function draw(text,index,total,img){ctx.fillStyle='#10251f';ctx.fillRect(0,0,720,1280);
+if(img){let r=Math.max(720/img.width,1280/img.height),w=img.width*r,h=img.height*r;ctx.globalAlpha=.22;ctx.drawImage(img,(720-w)/2,(1280-h)/2,w,h);ctx.globalAlpha=1}
+ctx.fillStyle='#c5a45b';ctx.fillRect(70,105,580,5);ctx.fillStyle='#f6f1e5';ctx.textAlign='center';ctx.direction='rtl';ctx.font='bold 30px Tahoma';ctx.fillText('نکته حقوقی',360,175);
+ctx.font='bold 43px Tahoma';let lines=wrap(text,560),lineH=68,start=640-(lines.length*lineH)/2;lines.forEach((line,i)=>ctx.fillText(line,360,start+i*lineH));
+ctx.fillStyle='#c5a45b';ctx.fillRect(70,1100,580,3);ctx.fillStyle='#eee7d7';ctx.font='24px Tahoma';ctx.fillText('مجید خاتمی | خدمات حقوقی و مشاوره در شهرضا',360,1155);
+ctx.fillStyle='#b8c4bd';ctx.font='18px Tahoma';ctx.fillText((index+1)+' / '+total,360,1210)}
+async function loadFiles(){loadedImages=[];for(const f of $('images').files){if(!f.type.startsWith('image/'))continue;let u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();loadedImages.push({im,u})}}
+function stop(){if(timer){clearInterval(timer);timer=null}$('stopBtn').disabled=true}
+async function play(){stop();await loadFiles();let s=scenes();if(!s.length){$('status').textContent='ابتدا متن سناریو را وارد کنید.';return}let i=0,d= Math.max(2,Math.min(12,Number($('duration').value)||4))*1000;draw(s[0],0,s.length,loadedImages[0]?.im);timer=setInterval(()=>{i=(i+1)%s.length;draw(s[i],i,s.length,loadedImages[i%Math.max(loadedImages.length,1)]?.im)},d);$('stopBtn').disabled=false;$('status').textContent='پیش‌نمایش در حال پخش است.'}
+$('previewBtn').onclick=play;$('stopBtn').onclick=()=>{stop();$('status').textContent='پیش‌نمایش متوقف شد.'};
+$('renderBtn').onclick=async()=>{if(recording)return;let s=scenes();if(!s.length){$('status').textContent='سناریو خالی است.';return}if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='ضبط ویدئو در این مرورگر پشتیبانی نمی‌شود؛ Chrome یا Edge به‌روز را امتحان کنید.';return}
+stop();await loadFiles();recording=true;$('renderBtn').disabled=true;$('status').textContent='در حال ساخت ویدئو... لطفاً این صفحه را باز نگه دارید.';
+let stream=canvas.captureStream(30),chunks=[],rec;try{rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9'})}catch(e){rec=new MediaRecorder(stream)}
+rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob);$('download').href=url;$('download').hidden=false;$('status').textContent='ویدئو آماده شد. روی «دریافت ویدئوی ساخته‌شده» کلیک کنید.';recording=false;$('renderBtn').disabled=false;stream.getTracks().forEach(t=>t.stop())};
+rec.start();let per=Math.max(2,Math.min(12,Number($('duration').value)||4))*1000;for(let i=0;i<s.length;i++){draw(s[i],i,s.length,loadedImages[i%Math.max(loadedImages.length,1)]?.im);await new Promise(r=>setTimeout(r,per))}rec.stop()};
+draw('سناریوی حقوقی خود را وارد کنید',0,1,null);
+</script>
+</body>
+</html>
