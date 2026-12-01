@@ -26,7 +26,11 @@ header{background:#fff;border-bottom:1px solid var(--line)}.container{width:min(
 main{min-height:65vh;padding:64px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 8px 25px #243b3010}
 h1{color:var(--green);margin:0 0 10px;font-size:2rem}.muted{color:var(--muted);margin:0}
 footer{background:#102f29;color:#dce7e1;text-align:center;padding:24px 12px;font-size:.85rem}
-@media(max-width:600px){main{padding:38px 0}.panel{padding:22px}h1{font-size:1.6rem}.nav{min-height:62px}}
+@media(max-width:600px){main{padding:30px 0}.panel{padding:20px 16px}h1{font-size:1.45rem;line-height:1.8}.nav{min-height:62px}}
+.page-intro{width:100%;max-width:720px;margin:0 auto 30px;direction:rtl;text-align:right}
+.page-intro h1{margin:0 0 12px;text-align:right;line-height:1.8}
+.page-intro .muted{margin:0;text-align:right;line-height:2.15}
+@media(max-width:600px){.page-intro{max-width:100%;margin:0 auto 24px;padding:0 2px}.page-intro h1{font-size:1.35rem;margin-bottom:10px}.page-intro .muted{font-size:.92rem;line-height:2.1;text-align:right}}
 
 /* بهینه‌سازی خوانایی فارسی و نمایش راست‌چین در رایانه و تلفن همراه */
 html{direction:rtl;text-size-adjust:100%;-webkit-text-size-adjust:100%}
@@ -57,8 +61,8 @@ body{direction:rtl;text-align:right;overflow-x:hidden}
 </head>
 <body>
 <header><div class="container nav"><a class="brand" href="index.html">مجید خاتمی</a><a class="back" href="index.html">بازگشت به صفحه اصلی</a></div></header>
-<main><div class="container"><section class="panel"><h1>مقالات و تحلیل‌های حقوقی</h1>
-<p class="muted">در این بخش، مقالات آموزشی و تحلیلی مجید خاتمی، وکیل کارآموز در شهرضا، درباره مسائل حقوقی و کیفری و به‌ویژه دعاوی ملکی، اسناد و قراردادها منتشر می‌شود. هر مقاله به بررسی موضوع، مبانی قانونی و نکات کاربردی رسیدگی می‌پردازد.</p>
+<main><div class="container"><section class="panel"><div class="page-intro"><h1>مقالات و تحلیل‌های حقوقی</h1>
+<p class="muted">در این بخش، مقالات آموزشی و تحلیلی مجید خاتمی، وکیل کارآموز در شهرضا، درباره مسائل حقوقی و کیفری و به‌ویژه دعاوی ملکی، اسناد و قراردادها منتشر می‌شود. هر مقاله به بررسی موضوع، مبانی قانونی و نکات کاربردی رسیدگی می‌پردازد.</p></div>
 <div class="article-list">
 <article class="article-card">
 <img class="card-image" src="assets/images/article-well.webp" alt="تصویر مرتبط با حفر چاه غیرمجاز" loading="lazy">
