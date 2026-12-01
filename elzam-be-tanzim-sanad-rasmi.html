@@ -69,6 +69,17 @@ body{direction:rtl;text-align:right;overflow-x:hidden}
  .article .legal-quote,.article .note{padding:12px 13px;font-size:.91rem;line-height:2.1}
 }
 
+
+/* یکپارچگی تصاویر، راست‌چین بودن و نمایش واکنش‌گرا */
+.article-hero-image{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:24px auto 30px;box-shadow:0 8px 24px #243b3010}
+.related-articles{direction:rtl;text-align:right;margin-top:30px;padding:20px;background:#f8f6f0;border:1px solid var(--line);border-radius:14px}
+.related-articles h2{color:var(--green)!important;text-align:right;margin:0 0 12px!important}
+.related-articles ul{direction:rtl;text-align:right;margin:0;padding:0 22px 0 0}
+.related-articles li{ text-align:right;margin:6px 0 }
+.related-articles a,.article a{color:var(--green2)!important;text-decoration:none;font-weight:600}
+.related-articles a:hover,.article a:hover{color:var(--green)!important;text-decoration:underline}
+@media(max-width:600px){.article-hero-image{border-radius:11px;margin:18px auto 22px}.related-articles{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -76,6 +87,7 @@ body{direction:rtl;text-align:right;overflow-x:hidden}
 <main><div class="container"><article class="article">
 <h1>دعوی الزام به تنظیم سند رسمی ملک؛ شرایط، مراحل و نکات حقوقی</h1>
 <p class="intro">آشنایی با شرایط طرح دعوی الزام به تنظیم سند رسمی، مدارک مورد نیاز، دادگاه صالح و مراحل رسیدگی به اختلافات مربوط به انتقال رسمی ملک.</p>
+<img class="article-hero-image" src="assets/images/article-deed.svg" alt="تصویرسازی مرتبط با دعوی الزام به تنظیم سند رسمی ملک" width="1200" height="675" loading="eager" decoding="async">
 
 <h2>مقدمه</h2>
 <p>در معاملات املاک، گاهی فروشنده پس از دریافت تمام یا بخشی از ثمن معامله از حضور در دفترخانه و انتقال رسمی ملک خودداری می‌کند. در چنین شرایطی، اگر قرارداد معتبر و تعهد فروشنده به انتقال رسمی قابل اثبات باشد، خریدار ممکن است بتواند با رعایت شرایط قانونی، دعوی الزام به تنظیم سند رسمی را مطرح کند.</p>
@@ -141,14 +153,12 @@ body{direction:rtl;text-align:right;overflow-x:hidden}
 <p>دعوی الزام به تنظیم سند رسمی می‌تواند راهکار حقوقی خریدار برای وادار کردن متعهد به انتقال رسمی ملک باشد؛ اما موفقیت آن به اعتبار قرارداد، احراز تعهد، تعیین صحیح خواندگان، وضعیت ثبتی ملک و رعایت قوانین حاکم بستگی دارد. بررسی دقیق اسناد و شرایط هر پرونده پیش از طرح دعوی ضروری است.</p>
 <div class="note"><strong>تذکر:</strong> این مطلب جنبه آموزشی و عمومی دارد و جایگزین بررسی اسناد و ارائه مشاوره حقوقی متناسب با شرایط هر پرونده نیست. قوانین و رویه‌های اجرایی ممکن است تغییر کنند.</div>
 
-<section class="related-articles" aria-label="سایر مقالات" style="margin-top:28px;padding:18px 20px;background:#f8f6f0;border:1px solid #e8e4d9;border-radius:14px">
-<h2 style="font-size:1.1rem;margin:0 0 10px;color:var(--green)">سایر مقالات</h2>
-<ul style="margin:0;padding-right:20px;line-height:2.2">
-<li><a href="jaal-emza-va-asar-anghosht-amlak-moroosi.html" style="color:var(--green2);font-weight:700">جعل امضا و اثر انگشت در اسناد عادی املاک موروثی</a></li>
-<li><a href="hefari-gheyremojaz-asar-tarikhi.html" style="color:var(--green2);font-weight:700">جرم حفاری غیرمجاز و ماده ۵۶۲ قانون مجازات اسلامی</a></li>
-<li><a href="articles.html" style="color:var(--green2);font-weight:700">مشاهده همه مقالات حقوقی</a></li>
-</ul>
-</section>
+<section class="related-articles" aria-label="سایر مقالات"><h2>مطالعه مقالات مرتبط</h2><ul>
+<li><a href="elzam-be-tanzim-sanad-rasmi.html">دعوی الزام به تنظیم سند رسمی</a></li>
+<li><a href="jaal-emza-va-asar-anghosht-amlak-moroosi.html">جعل امضا و اثر انگشت در اسناد عادی املاک موروثی</a></li>
+<li><a href="hefari-gheyremojaz-asar-tarikhi.html">بررسی حقوقی جرم حفاری غیرمجاز به قصد کشف اشیای تاریخی و فرهنگی</a></li>
+<li><a href="illegal-well-drilling-water-use.html">مجازات حفر چاه غیرمجاز و بهره‌برداری غیرقانونی از منابع آب زیرزمینی</a></li>
+<li><a href="articles.html">بازگشت به فهرست همه مقالات</a></li></ul></section>
 </article></div></main>
 <footer>مجید خاتمی • شهرضا</footer>
 </body>
