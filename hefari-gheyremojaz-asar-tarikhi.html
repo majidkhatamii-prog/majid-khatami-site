@@ -70,6 +70,17 @@ body{direction:rtl;text-align:right;overflow-x:hidden}
  .article .legal-quote,.article .note{padding:12px 13px;font-size:.91rem;line-height:2.1}
 }
 
+
+/* یکپارچگی تصاویر، راست‌چین بودن و نمایش واکنش‌گرا */
+.article-hero-image{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:24px auto 30px;box-shadow:0 8px 24px #243b3010}
+.related-articles{direction:rtl;text-align:right;margin-top:30px;padding:20px;background:#f8f6f0;border:1px solid var(--line);border-radius:14px}
+.related-articles h2{color:var(--green)!important;text-align:right;margin:0 0 12px!important}
+.related-articles ul{direction:rtl;text-align:right;margin:0;padding:0 22px 0 0}
+.related-articles li{ text-align:right;margin:6px 0 }
+.related-articles a,.article a{color:var(--green2)!important;text-decoration:none;font-weight:600}
+.related-articles a:hover,.article a:hover{color:var(--green)!important;text-decoration:underline}
+@media(max-width:600px){.article-hero-image{border-radius:11px;margin:18px auto 22px}.related-articles{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -77,6 +88,7 @@ body{direction:rtl;text-align:right;overflow-x:hidden}
 <main><div class="container"><article class="article">
 <h1>بررسی حقوقی و جرم‌شناختی حفاری غیرمجاز به قصد کشف اشیای تاریخی و فرهنگی (تحلیل ماده ۵۶۲ قانون مجازات اسلامی)</h1>
 <p class="intro">تحلیل ارکان قانونی، مادی و معنوی جرم حفاری غیرمجاز، ماهیت جرم از حیث نیاز به تحقق نتیجه، ادله اثبات و مجازات‌های مقرر در ماده ۵۶۲ قانون مجازات اسلامی.</p>
+<img class="article-hero-image" src="assets/images/article-heritage.svg" alt="تصویرسازی مرتبط با حفاری غیرمجاز و کشف آثار تاریخی" width="1200" height="675" loading="eager" decoding="async">
 
 <h2>۱. مقدمه و ضرورت صیانت حقوقی از میراث فرهنگی</h2>
 <p>میراث فرهنگی و آثار تاریخی هر کشور، بخشی از هویت تاریخی و تمدنی آن جامعه به شمار می‌روند. حفاظت از این آثار، علاوه بر اهمیت فرهنگی و اجتماعی، از جنبه حقوقی نیز مورد حمایت قانون‌گذار قرار گرفته است. در همین راستا، قانون‌گذار با جرم‌انگاری برخی رفتارهای آسیب‌زا علیه میراث فرهنگی، ضمانت اجراهای کیفری مشخصی را برای مقابله با این اقدامات پیش‌بینی کرده است.</p>
@@ -175,14 +187,12 @@ body{direction:rtl;text-align:right;overflow-x:hidden}
 <div class="note"><strong>تذکر:</strong> این مطلب جنبه آموزشی و عمومی دارد و جایگزین بررسی اسناد و ارائه مشاوره حقوقی متناسب با شرایط هر پرونده نیست. قوانین و رویه‌های اجرایی ممکن است تغییر کنند.</div>
 <p>جهت مطالعه مقالات و تحلیل‌های حقوقی بیشتر، می‌توانید به <a href="articles.html" style="color:var(--green2);font-weight:700">بخش مقالات وب‌سایت</a> مراجعه نمایید.</p>
 
-<section class="related-articles" aria-label="سایر مقالات" style="margin-top:28px;padding:18px 20px;background:#f8f6f0;border:1px solid #e8e4d9;border-radius:14px">
-<h2 style="font-size:1.1rem;margin:0 0 10px;color:var(--green)">سایر مقالات</h2>
-<ul style="margin:0;padding-right:20px;line-height:2.2">
-<li><a href="elzam-be-tanzim-sanad-rasmi.html" style="color:var(--green2);font-weight:700">دعوی الزام به تنظیم سند رسمی ملک</a></li>
-<li><a href="jaal-emza-va-asar-anghosht-amlak-moroosi.html" style="color:var(--green2);font-weight:700">جعل امضا و اثر انگشت در اسناد عادی املاک موروثی</a></li>
-<li><a href="articles.html" style="color:var(--green2);font-weight:700">مشاهده همه مقالات حقوقی</a></li>
-</ul>
-</section>
+<section class="related-articles" aria-label="سایر مقالات"><h2>مطالعه مقالات مرتبط</h2><ul>
+<li><a href="elzam-be-tanzim-sanad-rasmi.html">دعوی الزام به تنظیم سند رسمی</a></li>
+<li><a href="jaal-emza-va-asar-anghosht-amlak-moroosi.html">جعل امضا و اثر انگشت در اسناد عادی املاک موروثی</a></li>
+<li><a href="hefari-gheyremojaz-asar-tarikhi.html">بررسی حقوقی جرم حفاری غیرمجاز به قصد کشف اشیای تاریخی و فرهنگی</a></li>
+<li><a href="illegal-well-drilling-water-use.html">مجازات حفر چاه غیرمجاز و بهره‌برداری غیرقانونی از منابع آب زیرزمینی</a></li>
+<li><a href="articles.html">بازگشت به فهرست همه مقالات</a></li></ul></section>
 </article></div></main>
 <footer>مجید خاتمی • شهرضا</footer>
 </body>
