@@ -489,6 +489,27 @@ input, textarea, select { font-size: 16px; }
   .home-legal-banner img { display:block; width:100%; max-height:180px; object-fit:contain; }
 }
 
+
+/* اصلاح فاصله‌ها و ارتقای ظاهری میانبرهای صفحه نخست */
+.home-shortcuts{padding-top:14px;padding-bottom:5px}
+.home-shortcuts-grid{gap:15px}
+.shortcut-panel{gap:12px}
+.shortcut-card{position:relative;min-height:116px;padding:13px 9px;gap:9px;border:1px solid #e4dcc8;border-radius:17px;background:linear-gradient(155deg,#fff 0%,#fbfaf6 100%);box-shadow:0 7px 19px #123c3510;overflow:hidden}
+.shortcut-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.8}
+.shortcut-card:hover{transform:translateY(-4px);border-color:#c5a45b;box-shadow:0 13px 26px #123c351c}
+.shortcut-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#f6f1e4,#e9e2cf);color:var(--green);box-shadow:inset 0 0 0 1px #d9c99f,0 4px 10px #123c3510}
+.shortcut-icon svg{width:26px;height:26px;display:block}
+.shortcut-card b{font-size:.9rem;font-weight:800;letter-spacing:-.2px}
+.hero{padding:24px 0 42px}
+.hero-grid{gap:25px}
+.hero .kicker{margin-bottom:3px}
+.hero-intro{margin:8px 0 6px}
+.lead-blocks{margin-top:7px;gap:9px}
+.profile{padding:23px 26px}
+.profile h2{margin-top:0;margin-bottom:12px}
+@media(max-width:850px){.home-shortcuts{padding-bottom:4px}.hero{padding:18px 0 32px}.hero-grid{gap:18px}.shortcut-card{min-height:100px}}
+@media(max-width:520px){.home-shortcuts{padding-top:10px;padding-bottom:2px}.shortcut-panel{gap:7px}.shortcut-card{min-height:88px;padding:8px 4px;gap:6px}.shortcut-icon{width:36px;height:36px;border-radius:11px}.shortcut-icon svg{width:21px;height:21px}.shortcut-card b{font-size:.75rem}.hero{padding-top:12px}.hero-intro{margin-top:6px}}
+
 </style>
 </head>
 <body>
@@ -503,12 +524,12 @@ input, textarea, select { font-size: 16px; }
       <img src="assets/images/home-legal-banner.webp" alt="کتاب‌های حقوقی، ترازوی عدالت و چکش قاضی" width="640" height="360" fetchpriority="high">
     </a>
     <div class="shortcut-panel">
-      <a class="shortcut-card" href="#services"><span aria-hidden="true">⚖️</span><b>حوزه فعالیت</b></a>
-      <a class="shortcut-card" href="articles.html"><span aria-hidden="true">📚</span><b>مقالات حقوقی</b></a>
-      <a class="shortcut-card" href="news.html"><span aria-hidden="true">📰</span><b>اخبار حقوقی</b></a>
-      <a class="shortcut-card" href="#about"><span aria-hidden="true">👤</span><b>درباره ما</b></a>
-      <a class="shortcut-card" href="#faq"><span aria-hidden="true">❔</span><b>سؤالات متداول</b></a>
-      <a class="shortcut-card" href="#contact-info"><span aria-hidden="true">☎️</span><b>تماس</b></a>
+      <a class="shortcut-card" href="#services"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7h6L7 7Zm10 0-3 7h6l-3-7ZM8 21h8"/></svg></span><b>حوزه فعالیت</b></a>
+      <a class="shortcut-card" href="articles.html"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z"/><path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H20M9 6h7M9 9h7"/></svg></span><b>مقالات حقوقی</b></a>
+      <a class="shortcut-card" href="/news.html"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 12h8M8 15h5M7 2v3M17 2v3"/></svg></span><b>اخبار حقوقی</b></a>
+      <a class="shortcut-card" href="#about"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></span><b>درباره ما</b></a>
+      <a class="shortcut-card" href="#faq"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7M12 17h.01"/></svg></span><b>سؤالات متداول</b></a>
+      <a class="shortcut-card" href="#contact-info"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4.8A1.8 1.8 0 0 0 3 4.8C3 13.7 10.3 21 19.2 21a1.8 1.8 0 0 0 1.8-1.8V17l-5-2-1.5 2a14 14 0 0 1-4.7-4.7l2-1.5-2-5H7Z"/></svg></span><b>تماس</b></a>
     </div>
   </div>
 </section>
