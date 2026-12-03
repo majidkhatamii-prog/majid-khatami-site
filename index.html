@@ -544,6 +544,22 @@ input, textarea, select { font-size: 16px; }
 .shortcut-card:hover .shortcut-icon{transform:translateY(-2px);box-shadow:0 8px 18px #123c3520}
 .shortcut-card .shortcut-icon{transition:transform .2s ease,box-shadow .2s ease}
 @media(max-width:520px){.shortcut-card .shortcut-icon{width:48px;height:48px;padding:5px;border-radius:13px}}
+
+/* جمع‌وجور کردن میانبرهای بالای صفحه در موبایل */
+@media (max-width:720px){
+  .home-shortcuts{padding:10px 0 14px}
+  .home-shortcuts-grid{gap:9px}
+  .shortcut-panel{gap:7px}
+  .shortcut-card{min-height:76px;padding:7px 4px;gap:5px;border-radius:12px;box-shadow:0 3px 10px #123c350a}
+  .shortcut-card .shortcut-icon{width:42px;height:42px;padding:4px;border-radius:11px}
+  .shortcut-card b{font-size:.72rem;line-height:1.45;font-weight:700}
+}
+@media (max-width:380px){
+  .shortcut-panel{gap:6px}
+  .shortcut-card{min-height:70px;padding:6px 3px;gap:4px}
+  .shortcut-card .shortcut-icon{width:37px;height:37px;padding:3px}
+  .shortcut-card b{font-size:.68rem}
+}
 </style>
 </head>
 <body>
