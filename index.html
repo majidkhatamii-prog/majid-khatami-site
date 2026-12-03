@@ -432,6 +432,21 @@ input, textarea, select { font-size: 16px; }
 .home-legal-banner .container{display:flex;justify-content:center}
 .home-legal-banner img{display:block;width:min(420px,42vw);max-width:420px;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 28px #123c3518}
 @media(max-width:720px){.home-legal-banner{padding:12px 0 0}.home-legal-banner img{width:min(100%,560px);max-width:560px;border-radius:13px}}
+
+/* نوار پیمایش هماهنگ با هویت بصری سبز و طلایی سایت */
+@media(min-width:851px){
+  header{box-shadow:0 5px 22px rgba(18,60,53,.07)}
+  .nav{min-height:82px;gap:22px}
+  nav{gap:7px;padding:6px;background:#f8f6f0;border:1px solid #ece5d5;border-radius:999px}
+  nav a{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:999px;color:#40534c;transition:background .2s,color .2s,transform .2s}
+  nav a:hover{background:#efe6d2;color:var(--green);transform:translateY(-1px)}
+  .nav>.btn{box-shadow:0 5px 14px #123c3520}
+}
+@media(max-width:850px){
+  nav a{padding:5px 9px;border-radius:999px}
+  nav a:hover{background:#f8f3e7;color:var(--green)}
+}
+
 </style>
 </head>
 <body>
