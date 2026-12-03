@@ -426,17 +426,23 @@ input, textarea, select { font-size: 16px; }
 
 
 .home-legal-banner{padding:18px 0 0;background:var(--cream)}.home-legal-banner img{display:block;width:100%;max-width:100%;height:auto;margin-inline:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;box-shadow:0 12px 32px #123c3520;border:1px solid var(--line)}@media(max-width:720px){.home-legal-banner{padding:12px 0 0}.home-legal-banner img{width:100%;max-width:100%;margin-inline:auto;border-radius:13px}}
+
+/* اندازه متعادل بنر صفحه اصلی؛ جلوگیری از اشغال تمام عرض مانیتور */
+.home-legal-banner{padding:22px 0 0;background:var(--cream)}
+.home-legal-banner .container{display:flex;justify-content:center}
+.home-legal-banner img{display:block;width:min(420px,42vw);max-width:420px;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 28px #123c3518}
+@media(max-width:720px){.home-legal-banner{padding:12px 0 0}.home-legal-banner img{width:min(100%,560px);max-width:560px;border-radius:13px}}
 </style>
 </head>
 <body>
 <div class="top">پذیرش درخواست مشاوره حقوقی و گفت‌وگوی آنلاین</div>
 <header><div class="container nav">
   <a class="brand" href="#"><strong>مجید خاتمی</strong><small>خدمات و مشاوره حقوقی</small></a>
-  <nav aria-label="منوی اصلی"><a href="#services">حوزه‌های فعالیت</a><a href="articles.html">مقالات</a><a href="#about">درباره ما</a><a href="#faq">سؤالات متداول</a><a href="#contact-info">تماس</a></nav>
+  <nav aria-label="منوی اصلی"><a href="#services">حوزه‌های فعالیت</a><a href="articles.html">مقالات</a><a href="news.html">اخبار حقوقی</a><a href="#about">درباره ما</a><a href="#faq">سؤالات متداول</a><a href="#contact-info">تماس</a></nav>
   <a class="btn" href="#contact">درخواست مشاوره</a>
 </div></header>
 <main>
-<div class="home-legal-banner"><div class="container"><picture><source media="(min-width: 721px)" srcset="assets/images/home-legal-banner-desktop.webp"><img src="assets/images/home-legal-banner.webp" alt="کتاب‌های حقوقی، ترازوی عدالت و چکش قاضی" width="640" height="360" fetchpriority="high"></picture></div></div>
+<div class="home-legal-banner"><div class="container"><img src="assets/images/home-legal-banner.webp" alt="کتاب‌های حقوقی، ترازوی عدالت و چکش قاضی" width="640" height="360" fetchpriority="high"></div></div>
 <section class="hero"><div class="container hero-grid">
   <div>
     <span class="kicker">همراه شما در مسیر پیگیری حقوقی</span>
