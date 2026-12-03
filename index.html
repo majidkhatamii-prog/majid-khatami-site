@@ -510,6 +510,22 @@ input, textarea, select { font-size: 16px; }
 @media(max-width:850px){.home-shortcuts{padding-bottom:4px}.hero{padding:18px 0 32px}.hero-grid{gap:18px}.shortcut-card{min-height:100px}}
 @media(max-width:520px){.home-shortcuts{padding-top:10px;padding-bottom:2px}.shortcut-panel{gap:7px}.shortcut-card{min-height:88px;padding:8px 4px;gap:6px}.shortcut-icon{width:36px;height:36px;border-radius:11px}.shortcut-icon svg{width:21px;height:21px}.shortcut-card b{font-size:.75rem}.hero{padding-top:12px}.hero-intro{margin-top:6px}}
 
+
+/* آیکون‌های رنگی و هم‌هویت با برند */
+.shortcut-card:nth-child(1) .shortcut-icon{background:linear-gradient(145deg,#e4f2ee,#c7e4da);color:#16745f;box-shadow:inset 0 0 0 1px #acd5c7,0 5px 12px #16745f20}
+.shortcut-card:nth-child(2) .shortcut-icon{background:linear-gradient(145deg,#e8edff,#cfd9ff);color:#425fc1;box-shadow:inset 0 0 0 1px #c0cbf4,0 5px 12px #425fc120}
+.shortcut-card:nth-child(3) .shortcut-icon{background:linear-gradient(145deg,#fff0d9,#ffdfad);color:#bd7620;box-shadow:inset 0 0 0 1px #f0d09a,0 5px 12px #bd762020}
+.shortcut-card:nth-child(4) .shortcut-icon{background:linear-gradient(145deg,#f6e8f4,#e8cce4);color:#98518f;box-shadow:inset 0 0 0 1px #dfbddd,0 5px 12px #98518f20}
+.shortcut-card:nth-child(5) .shortcut-icon{background:linear-gradient(145deg,#e5f1fb,#c9e2f5);color:#2877aa;box-shadow:inset 0 0 0 1px #b8d7ed,0 5px 12px #2877aa20}
+.shortcut-card:nth-child(6) .shortcut-icon{background:linear-gradient(145deg,#fbe8e6,#f3c9c4);color:#b94f4a;box-shadow:inset 0 0 0 1px #edc0bb,0 5px 12px #b94f4a20}
+.shortcut-icon{width:51px;height:51px;border-radius:16px;transition:transform .2s,filter .2s}
+.shortcut-icon svg{width:28px;height:28px;stroke-width:1.85}
+.shortcut-card:hover .shortcut-icon{transform:translateY(-2px) scale(1.06);filter:saturate(1.12)}
+/* هم‌تراز کردن کارت اطلاعات دفتر با عنوان و تصویر وکیل */
+.hero-grid{align-items:start}
+.profile{margin-top:46px;align-self:start}
+@media(max-width:850px){.profile{margin-top:0}}
+
 </style>
 </head>
 <body>
