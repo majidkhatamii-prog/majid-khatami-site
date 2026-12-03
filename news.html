@@ -28,10 +28,16 @@ h1{color:var(--green);margin:0 0 10px;font-size:2rem}.intro{color:var(--muted);m
 .empty{padding:28px;border:1px dashed #c9b77e;border-radius:14px;text-align:center;color:var(--muted);background:#fcfbf7}
 footer{background:#102f29;color:#dce7e1;text-align:center;padding:24px 12px;font-size:.85rem}
 @media(max-width:700px){main{padding:28px 0}.panel{padding:20px 16px}h1{font-size:1.5rem}.news-list{grid-template-columns:1fr;gap:15px}.news-cover{height:185px}.nav{min-height:62px}}
+
+/* منوی هماهنگ با صفحه اصلی */
+nav{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:5px;background:#f8f6f0;border:1px solid #ece5d5;border-radius:999px}
+nav a{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;color:#40534c;text-decoration:none;font-size:.88rem;font-weight:600;transition:.2s}
+nav a:hover,nav a[aria-current=page]{background:#efe6d2;color:var(--green)}
+@media(max-width:760px){.nav{padding:10px 0;flex-wrap:wrap}nav{gap:3px}nav a{padding:5px 8px;font-size:.78rem}}
 </style>
 </head>
 <body>
-<header><div class="container nav"><a class="brand" href="index.html">مجید خاتمی</a><a class="back" href="index.html">بازگشت به صفحه اصلی</a></div></header>
+<header><div class="container nav"><a class="brand" href="index.html">مجید خاتمی</a><nav aria-label="منوی اصلی"><a href="index.html">صفحه اصلی</a><a href="articles.html">مقالات حقوقی</a><a href="news.html" aria-current="page">اخبار حقوقی</a><a href="index.html#about">درباره ما</a><a href="index.html#contact-info">تماس</a></nav></div></header>
 <main><div class="container"><section class="panel">
 <h1>اخبار حقوقی</h1>
 <p class="intro">در این بخش، خبرها و اطلاع‌رسانی‌های حقوقی با توضیحی روشن و قابل‌فهم منتشر می‌شوند.</p>
