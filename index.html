@@ -65,6 +65,20 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 :root{--ink:#172b27;--green:#123c35;--green2:#1c6555;--gold:#c5a45b;--cream:#f7f5ef;--muted:#687772;--white:#fff;--line:#e8e4d9}
+/* سربرگ تصویری و میانبرهای واقعی صفحه اصلی */
+.compact-header .nav{min-height:62px;justify-content:flex-start}
+.home-shortcuts{padding:18px 0 24px;background:linear-gradient(135deg,#f7f5ef,#eeeee6)}
+.home-shortcuts-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:stretch}
+.home-banner-link{display:block;min-width:0;height:100%;min-height:245px;border-radius:20px;overflow:hidden;border:1px solid #e4dcc8;box-shadow:0 12px 30px #123c3517;background:#fff}
+.home-banner-link img{display:block;width:100%;height:100%;min-height:245px;max-height:300px;object-fit:cover}
+.shortcut-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.shortcut-card{min-height:112px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border-radius:16px;background:#fff;border:1px solid #e5dfd1;box-shadow:0 5px 16px #123c350c;color:var(--green);transition:transform .18s,border-color .18s,box-shadow .18s}
+.shortcut-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 22px #123c3518}
+.shortcut-card span{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#f3efdf;color:var(--green);font-size:1.55rem}
+.shortcut-card b{font-size:.88rem;line-height:1.6}
+@media(max-width:850px){.home-shortcuts-grid{grid-template-columns:1fr;gap:13px}.home-banner-link,.home-banner-link img{min-height:0;height:auto;max-height:none;aspect-ratio:16/7}.shortcut-panel{grid-template-columns:repeat(3,minmax(0,1fr))}.shortcut-card{min-height:94px}}
+@media(max-width:520px){.compact-header .nav{min-height:54px}.home-shortcuts{padding:12px 0 18px}.home-shortcuts-grid{gap:11px}.home-banner-link,.home-banner-link img{aspect-ratio:16/8;border-radius:15px}.shortcut-panel{gap:8px}.shortcut-card{min-height:88px;padding:9px 5px;border-radius:13px;gap:6px}.shortcut-card span{width:36px;height:36px;font-size:1.3rem;border-radius:11px}.shortcut-card b{font-size:.76rem}}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95}
 a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:auto}
 .top{background:var(--green);color:#f6e9c5;text-align:center;padding:7px 12px;font-size:.83rem}
@@ -479,13 +493,25 @@ input, textarea, select { font-size: 16px; }
 </head>
 <body>
 <div class="top">پذیرش درخواست مشاوره حقوقی و گفت‌وگوی آنلاین</div>
-<header><div class="container nav">
-  <a class="brand" href="#"><strong>مجید خاتمی</strong><small>خدمات و مشاوره حقوقی</small></a>
-  <nav aria-label="منوی اصلی"><a href="#services">حوزه‌های فعالیت</a><a href="articles.html">مقالات</a><a href="news.html">اخبار حقوقی</a><a href="#about">درباره ما</a><a href="#faq">سؤالات متداول</a><a href="#contact-info">تماس</a></nav>
-  <a class="btn" href="#contact">درخواست مشاوره</a>
+<header class="compact-header"><div class="container nav">
+  <a class="brand" href="#"><strong>مجید خاتمی</strong><small>خدمات و مشاوره حقوقی در شهرضا</small></a>
 </div></header>
 <main>
-<div class="home-legal-banner"><div class="container"><img src="assets/images/home-legal-banner.webp" alt="کتاب‌های حقوقی، ترازوی عدالت و چکش قاضی" width="640" height="360" fetchpriority="high"></div></div>
+<section class="home-shortcuts" aria-label="دسترسی سریع به بخش‌های سایت">
+  <div class="container home-shortcuts-grid">
+    <a class="home-banner-link" href="#services" aria-label="مشاهده حوزه‌های فعالیت">
+      <img src="assets/images/home-legal-banner.webp" alt="کتاب‌های حقوقی، ترازوی عدالت و چکش قاضی" width="640" height="360" fetchpriority="high">
+    </a>
+    <div class="shortcut-panel">
+      <a class="shortcut-card" href="#services"><span aria-hidden="true">⚖️</span><b>حوزه فعالیت</b></a>
+      <a class="shortcut-card" href="articles.html"><span aria-hidden="true">📚</span><b>مقالات حقوقی</b></a>
+      <a class="shortcut-card" href="news.html"><span aria-hidden="true">📰</span><b>اخبار حقوقی</b></a>
+      <a class="shortcut-card" href="#about"><span aria-hidden="true">👤</span><b>درباره ما</b></a>
+      <a class="shortcut-card" href="#faq"><span aria-hidden="true">❔</span><b>سؤالات متداول</b></a>
+      <a class="shortcut-card" href="#contact-info"><span aria-hidden="true">☎️</span><b>تماس</b></a>
+    </div>
+  </div>
+</section>
 <section class="hero"><div class="container hero-grid">
   <div>
     <span class="kicker">همراه شما در مسیر پیگیری حقوقی</span>
