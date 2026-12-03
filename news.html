@@ -40,6 +40,16 @@ nav{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wra
 nav a{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;color:#40534c;text-decoration:none;font-size:.88rem;font-weight:600;transition:.2s}
 nav a:hover,nav a[aria-current=page]{background:#efe6d2;color:var(--green)}
 @media(max-width:760px){.nav{padding:10px 0;flex-wrap:wrap}nav{gap:3px}nav a{padding:5px 8px;font-size:.78rem}}
+
+.news-welcome{display:flex;align-items:center;gap:18px;padding:23px;border:1px solid #e5dcc5;border-radius:16px;background:linear-gradient(120deg,#f8f5eb,#fff);margin-bottom:2px}
+.news-welcome-mark{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border-radius:17px;background:var(--green);color:#f3dfaa;font-size:2rem;box-shadow:0 8px 18px #123c3520}
+.news-welcome h2{margin:0 0 4px;color:var(--green);font-size:1.2rem}
+.news-welcome p{margin:0;color:var(--muted);font-size:.92rem}
+.topic-card .news-cover{height:125px;font-size:2.8rem}
+.topic-card .news-body{padding:16px}
+.topic-card h2{font-size:1.03rem}
+@media(max-width:700px){.news-welcome{padding:17px;gap:12px}.news-welcome-mark{width:50px;height:50px;flex-basis:50px;font-size:1.6rem}.news-welcome h2{font-size:1.05rem}.news-welcome p{font-size:.86rem}.topic-card .news-cover{height:100px}}
+
 </style>
 </head>
 <body>
@@ -48,7 +58,14 @@ nav a:hover,nav a[aria-current=page]{background:#efe6d2;color:var(--green)}
 <h1>اخبار حقوقی</h1>
 <p class="intro">در این بخش، خبرها و اطلاع‌رسانی‌های حقوقی با توضیحی روشن و قابل‌فهم منتشر می‌شوند.</p>
 <div class="news-list">
-<div class="empty" style="grid-column:1/-1">هنوز خبری منتشر نشده است. به‌زودی تازه‌ترین خبرهای حقوقی در این بخش قرار می‌گیرند.</div>
+<div class="news-welcome" style="grid-column:1/-1">
+  <div class="news-welcome-mark" aria-hidden="true">⚖</div>
+  <div><h2>به بخش اخبار حقوقی خوش آمدید</h2><p>در این صفحه، خبرها و اطلاع‌رسانی‌های حقوقی، تغییرات قوانین و مقررات و مطالب مرتبط با تحولات حقوقی منتشر خواهد شد. این بخش به‌تدریج با مطالب تازه تکمیل می‌شود.</p></div>
+</div>
+<article class="news-card topic-card"><div class="news-cover" aria-hidden="true">§</div><div class="news-body"><span class="news-date">دسته موضوعی</span><h2>قوانین و مقررات</h2><p>اطلاع‌رسانی درباره قوانین تازه، اصلاح مقررات و نکات مهم قانونی.</p></div></article>
+<article class="news-card topic-card"><div class="news-cover" aria-hidden="true">⚖</div><div class="news-body"><span class="news-date">دسته موضوعی</span><h2>آرای قضایی و رویه دادگاه‌ها</h2><p>مرور و توضیح آرای مهم و موضوعات مرتبط با رویه قضایی.</p></div></article>
+<article class="news-card topic-card"><div class="news-cover" aria-hidden="true">✦</div><div class="news-body"><span class="news-date">دسته موضوعی</span><h2>اطلاعیه‌ها و رویدادهای حقوقی</h2><p>خبرها و اطلاعیه‌های مرتبط با امور حقوقی و خدمات قضایی.</p></div></article>
+<div class="empty" style="grid-column:1/-1">هنوز خبر مشخصی منتشر نشده است؛ نخستین مطالب این بخش به‌زودی اضافه خواهند شد.</div>
 </div>
 </section></div></main>
 <footer>مجید خاتمی • شهرضا</footer>
