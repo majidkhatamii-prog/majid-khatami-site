@@ -14,6 +14,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Detect GitHub Actions outbound IPv4
+        shell: bash
+        run: |
+          set -euo pipefail
+          IP="$(curl --ipv4 --fail --silent --show-error --retry 3 https://api.ipify.org)"
+          if [[ ! "$IP" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+            echo "Could not determine a valid IPv4 address."
+            exit 1
+          fi
+          echo "GitHub Actions runner outbound IPv4: $IP"
+
       - name: Test FTP connection without uploading
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
