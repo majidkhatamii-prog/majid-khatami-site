@@ -1,5 +1,9 @@
 name: Deploy website to Netafraz
 
+concurrency:
+  group: netafraz-ftp-deploy
+  cancel-in-progress: false
+
 on:
   push:
     branches:
@@ -8,7 +12,7 @@ on:
 
 jobs:
   deploy:
-    name: FTP connection test (dry run)
+    name: Deploy website to Netafraz
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -37,7 +41,10 @@ jobs:
           local-dir: ./
           dry-run: false
           exclude: |
-            **/.git*
+            .git/**
+            .git*/**
+            **/.git/**
+            **/.git*/**
             **/.github/**
             **/node_modules/**
             **/.DS_Store
