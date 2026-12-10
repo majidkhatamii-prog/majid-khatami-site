@@ -35,7 +35,7 @@ jobs:
           port: 21
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           local-dir: ./
-          dry-run: true
+          dry-run: false
           exclude: |
             **/.git*
             **/.github/**
