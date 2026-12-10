@@ -54,6 +54,7 @@ jobs:
           ftp.quit()
           PY
 
+      # مسیرهای دائمی انتشار: ریشه FTP برای DocumentRoot اصلی و public_html دامنه برای مسیر میزبانی تنظیم‌شده. هر دو حفظ شوند.
       - name: Publish news files to FTP account root as document-root fallback
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
