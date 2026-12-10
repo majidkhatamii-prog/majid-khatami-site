@@ -1,23 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
-<title id="title">ساختمان دادگاه</title><desc id="desc">تصویر نمادین ساختمان دادگاه با ستون‌ها و ترازوی عدالت</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+<title id="t">آرای قضایی و رویه دادگاه‌ها</title><desc id="d">ساختمان دادگستری با ستون‌های کلاسیک و نشان عدالت</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102f29"/><stop offset="1" stop-color="#234f48"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d99a"/><stop offset="1" stop-color="#b78e43"/></linearGradient>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102b28"/><stop offset="1" stop-color="#315f54"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f5e1a8"/><stop offset="1" stop-color="#b58a3e"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#061a17" flood-opacity=".42"/></filter>
 </defs>
 <rect width="1200" height="420" rx="26" fill="url(#bg)"/>
-<circle cx="600" cy="205" r="205" fill="#fff" opacity=".025"/>
-<g fill="none" stroke="url(#gold)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
- <path d="M330 132L600 48l270 84z"/>
- <path d="M350 145h500M325 330h550M300 358h600"/>
- <path d="M390 157v162M530 157v162M670 157v162M810 157v162"/>
- <path d="M360 319h480M380 338h440"/>
+<circle cx="600" cy="205" r="205" fill="#fff" opacity=".035"/>
+<g filter="url(#shadow)" stroke="url(#gold)" stroke-linejoin="round">
+ <path d="M300 135L600 45l300 90Z" fill="#1b4940" stroke-width="10"/>
+ <path d="M330 145h540M285 335h630M255 365h690" fill="none" stroke-width="11" stroke-linecap="round"/>
+ <path d="M365 160v160M485 160v160M600 160v160M715 160v160M835 160v160" fill="none" stroke-width="18" stroke-linecap="round"/>
+ <path d="M340 325h520M315 345h570" fill="none" stroke-width="7" opacity=".8"/>
+ <path d="M570 45h60M600 45V20" fill="none" stroke-width="7" stroke-linecap="round"/>
 </g>
-<g fill="#c5a45b" opacity=".18">
- <path d="M350 145h500v15H350z"/><path d="M325 330h550v15H325z"/>
-</g>
-<g fill="none" stroke="#f1d99a" stroke-width="5" opacity=".8">
- <path d="M600 48v-22M570 26h60"/>
-</g>
-<g fill="#f7f5ef" opacity=".72"><circle cx="180" cy="90" r="4"/><circle cx="235" cy="145" r="3"/><circle cx="980" cy="95" r="4"/><circle cx="1030" cy="155" r="3"/></g>
-<path d="M120 385h960" stroke="#c5a45b" stroke-width="2" opacity=".35"/>
+<g transform="translate(930 105)" fill="none" stroke="#f1d99a" stroke-width="7" opacity=".9" stroke-linecap="round"><circle cx="55" cy="55" r="38"/><path d="M55 17v76M22 55h66M30 30l50 50M80 30L30 80"/></g>
+<g fill="#f5e5bb" opacity=".65"><circle cx="165" cy="90" r="4"/><circle cx="220" cy="145" r="3"/><circle cx="1010" cy="320" r="4"/></g>
 </svg>
