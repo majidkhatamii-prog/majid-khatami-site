@@ -54,6 +54,41 @@ jobs:
           ftp.quit()
           PY
 
+      - name: Publish news files to FTP account root as document-root fallback
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib
+          files = [
+              "news.html",
+              "nesab-salahiyat-dadgah-solh-350-million.html",
+              "sitemap.xml",
+              "assets/images/news-judicial-rulings.svg",
+              "assets/images/news-laws-regulations.svg",
+              "assets/images/news-legal-notices.svg",
+          ]
+          ftp = ftplib.FTP(os.environ["FTP_SERVER"], timeout=30)
+          ftp.login(os.environ["FTP_USERNAME"], os.environ["FTP_PASSWORD"])
+          ftp.cwd("/")
+          for path in files:
+              parts = path.split("/")
+              for folder in parts[:-1]:
+                  try:
+                      ftp.mkd(folder)
+                  except Exception:
+                      pass
+                  ftp.cwd(folder)
+              with open(path, "rb") as f:
+                  ftp.storbinary("STOR " + parts[-1], f)
+              print("Uploaded to FTP root:", path)
+              for _ in parts[:-1]:
+                  ftp.cwd("..")
+          ftp.quit()
+          PY
+
       - name: Deploy website files to Netafraz
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
