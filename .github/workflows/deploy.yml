@@ -29,7 +29,32 @@ jobs:
           fi
           echo "GitHub Actions runner outbound IPv4: $IP"
 
-      - name: Test FTP connection without uploading
+      - name: Verify FTP destination directory
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          python3 - <<'PY'
+          import os, ftplib
+          ftp = ftplib.FTP(os.environ["FTP_SERVER"], timeout=20)
+          ftp.login(os.environ["FTP_USERNAME"], os.environ["FTP_PASSWORD"])
+          print("FTP login successful")
+          try:
+              ftp.cwd("/")
+              print("FTP root entries:", ftp.nlst()[:80])
+          except Exception as e:
+              print("FTP root listing unavailable:", type(e).__name__)
+          target = os.environ.get("FTP_SERVER_DIR", "")
+          print("Configured destination directory:", target)
+          ftp.cwd(target)
+          print("Resolved destination:", ftp.pwd())
+          print("Destination entries:", ftp.nlst()[:80])
+          ftp.quit()
+          PY
+
+      - name: Deploy website files to Netafraz
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
