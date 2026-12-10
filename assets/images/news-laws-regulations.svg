@@ -1,7 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b2926"/><stop offset="1" stop-color="#1c6555"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d99b"/><stop offset="1" stop-color="#b58d42"/></linearGradient></defs>
-<rect width="1200" height="420" rx="26" fill="url(#bg)"/><circle cx="1000" cy="210" r="220" fill="#ffffff" opacity=".035"/><circle cx="1000" cy="210" r="165" fill="none" stroke="#c5a45b" stroke-width="2" opacity=".35"/>
-<g fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M985 80v210M875 112h220M985 80l-110 32M985 80l110 32"/><path d="M875 112l-42 105h84zM1095 112l-42 105h84z"/><path d="M833 217q42 48 84 0M1053 217q42 48 84 0"/><path d="M945 290h80M920 315h130"/></g>
-<g fill="#c5a45b" opacity=".95"><path d="M155 290h310l-22 38H177z"/><path d="M185 250h250l-18 34H203z"/><path d="M220 210h180l-14 34H234z"/></g><g stroke="#e8d39c" stroke-width="3" opacity=".65"><path d="M190 250h240M220 210h180M155 290h310"/></g>
-<path d="M115 340h410" stroke="#c5a45b" stroke-width="3" opacity=".7"/><g fill="#f7f5ef" opacity=".85"><circle cx="600" cy="85" r="4"/><circle cx="650" cy="130" r="3"/><circle cx="710" cy="75" r="4"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+<title id="t">قوانین و مقررات</title><desc id="d">کتاب قانون و ترازوی عدالت با طراحی وکتوری سبز و طلایی</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102d29"/><stop offset="1" stop-color="#286254"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f8e6b2"/><stop offset="1" stop-color="#b58a3d"/></linearGradient>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#e9e3d3"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#061a17" flood-opacity=".38"/></filter>
+</defs>
+<rect width="1200" height="420" rx="26" fill="url(#bg)"/>
+<circle cx="930" cy="210" r="205" fill="#fff" opacity=".035"/><circle cx="930" cy="210" r="158" fill="none" stroke="#e1c47f" stroke-width="2" opacity=".2"/>
+<g filter="url(#shadow)" transform="translate(210 90)">
+ <path d="M0 65Q105 25 210 65V250Q105 210 0 250Z" fill="url(#paper)" stroke="#d7c89e" stroke-width="5"/>
+ <path d="M210 65Q315 25 420 65V250Q315 210 210 250Z" fill="#f7f2e5" stroke="#d7c89e" stroke-width="5"/>
+ <path d="M210 65v185" stroke="#bca875" stroke-width="5"/>
+ <g stroke="#b5a77f" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M35 105h130M35 135h145M35 165h120M35 195h135M255 105h125M255 135h145M255 165h125M255 195h140"/></g>
+ <path d="M70 35h280" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g transform="translate(760 70)" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M150 28v225M62 78h176M150 28l-88 50M150 28l88 50"/>
+ <path d="M62 78L25 180h74zM238 78l-37 102h74z"/><path d="M25 180q37 44 74 0M201 180q37 44 74 0"/>
+ <path d="M112 253h76M85 280h130"/>
+</g>
+<g fill="#f5e5bb" opacity=".65"><circle cx="680" cy="80" r="4"/><circle cx="700" cy="325" r="3"/><circle cx="1080" cy="90" r="4"/></g>
+<path d="M130 350h420" stroke="#d4b66e" stroke-width="3" opacity=".55"/>
 </svg>
