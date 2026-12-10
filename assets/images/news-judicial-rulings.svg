@@ -1,19 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
-<title id="t">آرای قضایی و رویه دادگاه‌ها</title><desc id="d">ساختمان دادگستری با ستون‌های کلاسیک و نشان عدالت</desc>
+<title id="t">آرای قضایی و رویه دادگاه‌ها</title><desc id="d">ساختمان باشکوه دادگستری با ستون‌های کلاسیک و نشان عدالت</desc>
 <defs>
- <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102b28"/><stop offset="1" stop-color="#315f54"/></linearGradient>
- <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f5e1a8"/><stop offset="1" stop-color="#b58a3e"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#061a17" flood-opacity=".42"/></filter>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b2925"/><stop offset=".55" stop-color="#194a40"/><stop offset="1" stop-color="#2b6658"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c7"/><stop offset=".5" stop-color="#d5b367"/><stop offset="1" stop-color="#987033"/></linearGradient>
+ <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#d9c99f"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="15" stdDeviation="13" flood-color="#061b17" flood-opacity=".5"/></filter>
+ <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#f3dfaa" opacity=".2"/></pattern>
 </defs>
-<rect width="1200" height="420" rx="26" fill="url(#bg)"/>
-<circle cx="600" cy="205" r="205" fill="#fff" opacity=".035"/>
+<rect width="1200" height="420" rx="26" fill="url(#bg)"/><rect width="1200" height="420" rx="26" fill="url(#dots)"/>
+<circle cx="600" cy="205" r="225" fill="none" stroke="#e1c47f" stroke-width="1.5" opacity=".18"/><circle cx="600" cy="205" r="195" fill="none" stroke="#e1c47f" stroke-width="1" stroke-dasharray="3 10" opacity=".26"/>
 <g filter="url(#shadow)" stroke="url(#gold)" stroke-linejoin="round">
- <path d="M300 135L600 45l300 90Z" fill="#1b4940" stroke-width="10"/>
- <path d="M330 145h540M285 335h630M255 365h690" fill="none" stroke-width="11" stroke-linecap="round"/>
- <path d="M365 160v160M485 160v160M600 160v160M715 160v160M835 160v160" fill="none" stroke-width="18" stroke-linecap="round"/>
- <path d="M340 325h520M315 345h570" fill="none" stroke-width="7" opacity=".8"/>
- <path d="M570 45h60M600 45V20" fill="none" stroke-width="7" stroke-linecap="round"/>
+ <path d="M282 137L600 43l318 94Z" fill="#17473e" stroke-width="9"/>
+ <path d="M330 132L600 58l270 74" fill="none" stroke="#fff0c7" stroke-width="3" opacity=".75"/>
+ <path d="M315 145h570v24H315z" fill="url(#stone)" stroke-width="4"/>
+ <path d="M288 331h624v25H288zM260 363h680v22H260z" fill="url(#stone)" stroke-width="4"/>
+ <g fill="url(#stone)" stroke-width="4">
+  <path d="M350 176h64v145h-64zM465 176h64v145h-64zM568 176h64v145h-64zM671 176h64v145h-64zM786 176h64v145h-64z"/>
+ </g>
+ <g fill="none" stroke="#b18c4a" stroke-width="4" opacity=".75"><path d="M360 188h44M475 188h44M578 188h44M681 188h44M796 188h44"/><path d="M360 309h44M475 309h44M578 309h44M681 309h44M796 309h44"/></g>
+ <path d="M300 170h600" fill="none" stroke="#fff0c7" stroke-width="3" opacity=".8"/>
 </g>
-<g transform="translate(930 105)" fill="none" stroke="#f1d99a" stroke-width="7" opacity=".9" stroke-linecap="round"><circle cx="55" cy="55" r="38"/><path d="M55 17v76M22 55h66M30 30l50 50M80 30L30 80"/></g>
-<g fill="#f5e5bb" opacity=".65"><circle cx="165" cy="90" r="4"/><circle cx="220" cy="145" r="3"/><circle cx="1010" cy="320" r="4"/></g>
+<g transform="translate(965 112)" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+ <circle cx="55" cy="55" r="48"/><path d="M55 19v72M22 55h66M31 31l48 48M79 31L31 79"/>
+</g>
+<g fill="#f5e5bb" opacity=".7"><circle cx="160" cy="90" r="4"/><circle cx="205" cy="145" r="2.5"/><circle cx="1030" cy="320" r="4"/><circle cx="100" cy="320" r="2.5"/></g>
+<path d="M80 350h130M990 75h120" stroke="#d7b76d" stroke-width="2" opacity=".45"/>
 </svg>
