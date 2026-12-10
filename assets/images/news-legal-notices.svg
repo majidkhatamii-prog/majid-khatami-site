@@ -1,7 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123c35"/><stop offset="1" stop-color="#244d46"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2dfa9"/><stop offset="1" stop-color="#b58b3e"/></linearGradient></defs>
-<rect width="1200" height="420" rx="26" fill="url(#bg)"/><circle cx="980" cy="210" r="210" fill="#fff" opacity=".035"/>
-<g transform="translate(785 58)"><rect x="0" y="0" width="250" height="300" rx="18" fill="#f7f5ef" stroke="url(#gold)" stroke-width="8"/><rect x="0" y="0" width="250" height="68" rx="18" fill="#c5a45b"/><path d="M0 55h250" stroke="#c5a45b" stroke-width="20"/><g stroke="#1c6555" stroke-width="9" stroke-linecap="round" opacity=".75"><path d="M45 115h160M45 160h160M45 205h110M45 250h130"/></g><g fill="#123c35"><circle cx="48" cy="25" r="9"/><circle cx="202" cy="25" r="9"/></g></g>
-<g transform="translate(260 135)" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M0 20h180v150H0z"/><path d="M35 65h110M35 105h110M35 145h75"/><path d="M160 0l38 38"/></g>
-<path d="M155 350h410" stroke="#c5a45b" stroke-width="4" opacity=".65"/><g fill="#f7f5ef" opacity=".7"><circle cx="610" cy="90" r="4"/><circle cx="660" cy="145" r="3"/><circle cx="620" cy="205" r="4"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+<title id="t">اطلاعیه‌ها و رویدادهای حقوقی</title><desc id="d">سند رسمی و نشان اطلاع‌رسانی با طراحی وکتوری</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#12332e"/><stop offset="1" stop-color="#2a6254"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f5e4b7"/><stop offset="1" stop-color="#b58a3e"/></linearGradient>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#e8e1d1"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="13" stdDeviation="13" flood-color="#061a17" flood-opacity=".4"/></filter>
+</defs>
+<rect width="1200" height="420" rx="26" fill="url(#bg)"/><circle cx="900" cy="210" r="205" fill="#fff" opacity=".035"/>
+<g filter="url(#shadow)" transform="translate(330 45)">
+ <rect x="0" y="0" width="290" height="330" rx="18" fill="url(#paper)" stroke="#d5c394" stroke-width="7"/>
+ <path d="M0 18Q0 0 18 0h254q18 0 18 18v48H0Z" fill="#b9944d"/>
+ <circle cx="38" cy="34" r="8" fill="#f7e7bd"/><circle cx="252" cy="34" r="8" fill="#f7e7bd"/>
+ <g stroke="#9eaa98" stroke-width="8" stroke-linecap="round"><path d="M48 112h194M48 154h194M48 196h160M48 238h180"/></g>
+ <path d="M175 278l28 28 56-67" fill="none" stroke="#2b7561" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(770 85)" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M95 35c-48 0-82 38-82 85v42h164v-42c0-47-34-85-82-85Z"/>
+ <path d="M65 184q0 38 30 38t30-38M95 12v23"/>
+ <path d="M0 162h190"/>
+</g>
+<g fill="#f5e5bb" opacity=".65"><circle cx="190" cy="90" r="4"/><circle cx="235" cy="145" r="3"/><circle cx="1030" cy="320" r="4"/></g>
+<path d="M700 350h330" stroke="#d4b66e" stroke-width="3" opacity=".55"/>
 </svg>
