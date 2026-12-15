@@ -64,6 +64,7 @@ jobs:
           python3 - <<'PY'
           import os, ftplib
           files = [
+              "payment-ip-check.php",
               "news.html",
               "nesab-salahiyat-dadgah-solh-350-million.html",
               "sitemap.xml",
