@@ -18,7 +18,7 @@ async function syncToPanel(env, data) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${env.BOT_API_SECRET}`
+          "X-Bot-Secret": env.BOT_API_SECRET
         },
         body: JSON.stringify(data)
       });
