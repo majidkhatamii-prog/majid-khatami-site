@@ -1,0 +1,40 @@
+اتصال ربات بله به پنل مدیریت نت‌افراز
+=====================================
+
+شاخه آماده‌سازی: feature/bale-netafraz-panel
+این شاخه از نسخه پشتیبان pre-bale-panel-changes-2026-12-25 ساخته شده است.
+
+تغییر انجام‌شده:
+- admin/api.php اکنون نام‌های رایج «مشاوره تلفنی ۱۵ دقیقه‌ای» و «مشاوره حضوری»
+  را نیز می‌پذیرد و به مقادیر داخلی پنل «تلفنی» و «حضوری» تبدیل می‌کند.
+- مسیر API موجود و امن قبلی حفظ شده است:
+  POST /admin/api.php?route=bot-requests
+- احراز هویت با Bearer BOT_API_SECRET حفظ شده است.
+- فیلتر مبدأ «ربات بله» در admin/index.php از قبل وجود داشته و دست‌نخورده مانده است.
+
+کار لازم روی هاست:
+1) فایل admin/api.php همین شاخه را پس از تهیه کپی از فایل فعلی، در هاست جایگزین کنید.
+2) در admin/config.local.php مقدار bot_api_secret باید از قبل تعریف شده و محرمانه باشد.
+   مقدار آن را در پیام یا مخزن GitHub قرار ندهید.
+
+کار لازم در Cloudflare:
+تابع syncToPanel در Worker باید به جای Service Binding قبلی، این endpoint را با fetch مستقیم فراخوانی کند:
+https://majidkhatami-lawyer.ir/admin/api.php?route=bot-requests
+
+Header:
+Authorization: Bearer <BOT_API_SECRET>
+Content-Type: application/json
+
+بدنه باید شامل name, subject, tracking_code و consultation_type باشد.
+phone اختیاری است؛ در صورت ارسال باید با 09 شروع شود و 11 رقم باشد.
+amount بر حسب ریال است.
+payment_status یکی از مقادیر مورد قبول API باشد:
+«پرداخت موفق»، «در انتظار پرداخت»، «پرداخت ناموفق»، «بدون پرداخت».
+
+هشدارهای مهم:
+- فایل‌های payment/create.php و payment/callback.php و zarinpal-relay.php تغییر نکرده‌اند.
+- این شاخه به main ادغام نشده و سایت زنده یا هاست تغییر نکرده است.
+- Worker کامل در این مخزن موجود نبود؛ بنابراین کد Worker یا تنظیمات Cloudflare در این commit
+  تغییر نکرده‌اند. برای اعمال دقیق تغییر Worker باید همان سورس کامل Worker در دسترس باشد.
+- این اتصال فعلاً درخواست‌های ساختاریافته و پرداخت‌ها را به پنل می‌آورد؛ نمایش تمام پیام‌های
+  چت و فایل‌های واقعی ارسالی نیازمند توسعه جداگانه است.
