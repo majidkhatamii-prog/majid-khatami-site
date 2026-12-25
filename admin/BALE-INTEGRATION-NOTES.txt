@@ -22,7 +22,7 @@
 https://majidkhatami-lawyer.ir/admin/api.php?route=bot-requests
 
 Header:
-Authorization: Bearer <BOT_API_SECRET>
+X-Bot-Secret: <BOT_API_SECRET>
 Content-Type: application/json
 
 بدنه باید شامل name, subject, tracking_code و consultation_type باشد.
