@@ -61,6 +61,19 @@ function app_init_db(): void {
       KEY idx_consultation_admin_status (admin_status)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
     app_db()->exec($sql);
+    $docsSql = "CREATE TABLE IF NOT EXISTS bale_documents (
+      id CHAR(36) NOT NULL PRIMARY KEY,
+      tracking_code VARCHAR(100) NOT NULL,
+      chat_id VARCHAR(100) NOT NULL DEFAULT '',
+      original_name VARCHAR(255) NOT NULL,
+      mime_type VARCHAR(120) NOT NULL,
+      file_size BIGINT NOT NULL DEFAULT 0,
+      storage_name VARCHAR(100) NOT NULL,
+      created_at DATETIME NOT NULL,
+      KEY idx_bale_documents_tracking (tracking_code),
+      KEY idx_bale_documents_created (created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
+    app_db()->exec($docsSql);
 }
 
 function app_session_start(): void {
