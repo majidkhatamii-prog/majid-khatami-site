@@ -18,7 +18,7 @@
    مقدار آن را در پیام یا مخزن GitHub قرار ندهید.
 
 کار لازم در Cloudflare:
-تابع syncToPanel در Worker باید به جای Service Binding قبلی، این endpoint را با fetch مستقیم فراخوانی کند:
+سورس کامل Worker اکنون دریافت و بررسی شده است. تابع آماده جایگزینی در فایل cloudflare/syncToPanel-replacement.js قرار دارد. این تابع به جای Service Binding قبلی، endpoint زیر را با fetch مستقیم فراخوانی می‌کند:
 https://majidkhatami-lawyer.ir/admin/api.php?route=bot-requests
 
 Header:
@@ -34,7 +34,8 @@ payment_status یکی از مقادیر مورد قبول API باشد:
 هشدارهای مهم:
 - فایل‌های payment/create.php و payment/callback.php و zarinpal-relay.php تغییر نکرده‌اند.
 - این شاخه به main ادغام نشده و سایت زنده یا هاست تغییر نکرده است.
-- Worker کامل در این مخزن موجود نبود؛ بنابراین کد Worker یا تنظیمات Cloudflare در این commit
-  تغییر نکرده‌اند. برای اعمال دقیق تغییر Worker باید همان سورس کامل Worker در دسترس باشد.
+- فایل cloudflare/syncToPanel-replacement.js فقط تابع جایگزین syncToPanel را دارد؛ باید همین تابع در کد Worker فعلی جایگزین شود، نه اینکه کل Worker با این فایل عوض شود.
+- این تغییر هنوز در Cloudflare منتشر نشده است. پس از جایگزینی، Worker باید با یک درخواست آزمایشی و پرداخت آزمایشی کنترل شود.
+- تابع جدید برای خطاهای موقت شبکه، HTTP 5xx و 429 تا سه بار تلاش می‌کند؛ خطاهای احراز هویت یا اعتبارسنجی را بی‌جهت تکرار نمی‌کند.
 - این اتصال فعلاً درخواست‌های ساختاریافته و پرداخت‌ها را به پنل می‌آورد؛ نمایش تمام پیام‌های
   چت و فایل‌های واقعی ارسالی نیازمند توسعه جداگانه است.
